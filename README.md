@@ -40,6 +40,7 @@ A modern, fast, and responsive Hacker News client built with React, TypeScript, 
 
 ## 📁 Project Structure
 
+```text
 hacker-news-v3/
 │
 ├── src/
@@ -54,19 +55,25 @@ hacker-news-v3/
 ├── public/
 ├── index.html
 └── vite.config.ts
+```
 
 ---
 
 ## ⚙️ Getting Started
 
+```bash
 1. Clone the repository
 git clone https://github.com/bhavya-parige/hacker-news-v3.git
 cd hacker-news-v3
+```
+```bash
 2. Install dependencies
 npm install
+```
+```bash
 3. Start development server
 npm run dev
-
+```
 App will run at:
 
 * http://localhost:5173
