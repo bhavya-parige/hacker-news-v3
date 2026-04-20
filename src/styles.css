@@ -1,0 +1,92 @@
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.header {
+  padding: 2rem;
+  text-align: center;
+}
+
+.header h1 {
+  color: white;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.card {
+  background: #1e293b;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.card a {
+  color: white;
+  text-decoration: none;
+}
+
+.meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-top: 0.5rem;
+}
+
+.status {
+  text-align: center;
+  padding: 2rem;
+  opacity: 0.8;
+  font-size: 1rem;  
+}
+.status h2 {
+  color: white;
+  font-size: 3rem;
+  margin: 0;
+}
+
+.controls {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.controls input {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+.feed-tabs a {
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white
+}
+
+.feed-tabs a.active {
+  background: #2563eb;
+  color: white;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.triangle-icon {
+  width: 12px;
+  height: 12px;
+}
