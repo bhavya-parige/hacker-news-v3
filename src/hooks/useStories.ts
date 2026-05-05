@@ -22,11 +22,11 @@ export function useStories(feed: FeedType) {
       setPage(1);
 
       const storyIds = await fetchStoryIds(feed);
-      console.log("Fetched story IDs:", storyIds);
       setIds(storyIds);
 
       const firstBatch = storyIds.slice(0, PAGE_SIZE);
-      const data = await Promise.all(firstBatch.map(fetchStory));
+      const data = (await Promise.allSettled(firstBatch.map(fetchStory)))
+      .flatMap(r => (r.status === "fulfilled" ? [r.value] : []));
 
       setStories(data);
     } catch {
@@ -47,10 +47,13 @@ export function useStories(feed: FeedType) {
 
       if (!nextIds.length) return;
 
-      const data = await Promise.all(nextIds.map(fetchStory));
+      const data = (await Promise.allSettled(nextIds.map(fetchStory)))
+      .flatMap(r => (r.status === "fulfilled" ? [r.value] : []));
 
       setStories((prev) => [...prev, ...data]);
       setPage((prev) => prev + 1);
+    } catch {
+      setError("Unable to load more stories.");
     } finally {
       setLoadingMore(false);
     }

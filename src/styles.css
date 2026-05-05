@@ -72,7 +72,7 @@ body {
   padding: 0.6rem 1rem;
   border-radius: 8px;
   font-weight: 600;
-  color: white
+  color: white;
 }
 
 .feed-tabs a.active {
