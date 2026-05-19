@@ -72,12 +72,12 @@ body {
   padding: 0.6rem 1rem;
   border-radius: 8px;
   font-weight: 600;
-  color: white;
+  color: #e2e8f0;
 }
 
 .feed-tabs a.active {
-  background: #2563eb;
-  color: white;
+  background: #1d4ed8;
+  color: #f8fafc;
 }
 
 .score {
@@ -89,4 +89,25 @@ body {
 .triangle-icon {
   width: 12px;
   height: 12px;
+}
+
+.new-stories-banner {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.new-stories-banner button {
+  color: white;
+  background: #15703d;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.new-stories-banner button:hover {
+  background: #0f5b30;
 }

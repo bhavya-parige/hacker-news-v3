@@ -22,6 +22,9 @@ export default function FeedPage({ feed }: Props) {
     error,
     reload,
     loadMore,
+    hasNewStories,
+    newStoriesCount,
+    showNewStories,
   } = useStories(feed);
 
   const filteredStories = stories.filter((story) =>
@@ -47,6 +50,14 @@ export default function FeedPage({ feed }: Props) {
       {!loading && !error && filteredStories.length === 0 && (
         <EmptyState feed={feed} />
       )}
+
+      {hasNewStories && (
+        <div className="new-stories-banner">
+          <button onClick={showNewStories}>
+            {newStoriesCount} New stories available — Click to refresh
+          </button>
+        </div>
+      )}     
 
       {!loading && !error && filteredStories.length > 0 && (
         <StoryList
