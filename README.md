@@ -18,6 +18,8 @@ A modern, fast, and responsive Hacker News client built with React, TypeScript, 
 * 🔁 Client-side routing with React Router v7
 * 📦 Virtualized lists using react-virtuoso for smooth scrolling at scale
 * 🔄 Efficient data fetching with paginated story loading
+* 🧠 Smart background polling with the Page Visibility API (document.hidden)
+* 🆕 Live “New Stories Available” banner with manual refresh control
 * 🎯 Reusable component architecture
 * 🧠 Custom hooks for data management
 * 🧪 Testing setup with Vitest + React Testing Library
@@ -92,39 +94,72 @@ App will run at:
 
 ## 🚀 Key Design Decisions
 
-1. Virtualized Rendering
+1. 📦 Virtualized Rendering
 
-We use react-virtuoso to efficiently render large story lists without performance degradation.
+    We use react-virtuoso to efficiently render large story lists without performance degradation.
 
-2. Pagination Strategy
+2. 🔄 Pagination Strategy
 
-Stories are loaded in chunks (batch-based fetching) to reduce API load and improve perceived performance.
+    Stories are loaded in chunks (batch-based fetching) to reduce API load, avoid large concurrent requests and improve perceived performance.
 
-3. Custom Hooks
+3. 🧠 Custom Hooks
 
-Data logic is isolated into reusable hooks like:
-useStories(feed)
-useInfiniteScroll
-useFeedType
+    Data logic is isolated into reusable hooks like:
 
-4. Routing Structure
+    * useStories(feed)
+    * useInfiniteScroll
+    * useFeedType
+    * useDebounce(value)
 
-Each feed is mapped to a route:
-/top
-/new
-/best
-/ask
-/show
-/jobs
+5. 🔔 Smart Polling System
+
+    The app includes an intelligent polling system for detecting newly published stories.
+
+    Features:
+   
+    * Polls for updates every 60 seconds 
+    * Automatically pauses polling when the browser tab is inactive
+    * Resumes polling when the user returns
+    * Instantly refreshes on tab focus
+    * Prevents unnecessary background API requests
+
+    Implemented using the browser Page Visibility API: 
+
+    **document.hidden**
+
+    This improves:
+    * performance
+    * battery efficiency
+    * network usage
+    * backend scalability
+
+6. 🔁 Routing Structure
+
+    Each feed is mapped to a route:
+
+    /top
+
+    /new
+
+    /best
+
+    /ask
+
+    /show
+
+    /jobs
 
 ---
 
 ## 🎯 Performance Highlights
 
-* No unnecessary re-renders (memoized components)
-* Lazy-loaded feeds
-* Virtual scrolling instead of DOM-heavy lists
-* Efficient API batching
+* ⚡ Virtualized rendering with React Virtuoso
+* 🔄 Batched API fetching
+* 🧠 Visibility-aware polling system
+* 🆕 Incremental feed updates with banner-based refresh
+* 🚫 Reduced unnecessary re-renders
+* 📦 Optimized hook-based architecture
+* ⚡ Fast development builds with Vite
 
 ## 📌 Future Improvements
 
@@ -139,10 +174,11 @@ Each feed is mapped to a route:
 ## 👨‍💻 Author
 
 Built as a frontend engineering challenge project focused on:
-Scalable React architecture
-Performance optimization
-Clean code practices
-Real-world API integration
+
+* Scalable React architecture
+* Performance optimization
+* Clean code practices
+* Real-world API integration
 
 ---
 
